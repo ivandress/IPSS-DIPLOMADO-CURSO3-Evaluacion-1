@@ -57,5 +57,5 @@ export const selecciones = [
 // tus rutas POST.
 export const partidos = {
   semifinales: [],  // { numero: 1..4, local: {...}, visita: {...} }
-  final: null,      // { local: {...}, visita: {...} }
+  final: [],      // { local: {...}, visita: {...} }
 }

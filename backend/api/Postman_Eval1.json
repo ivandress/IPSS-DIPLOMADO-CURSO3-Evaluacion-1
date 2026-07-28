@@ -1,0 +1,383 @@
+{
+  "info": {
+    "_postman_id": "bcfbd980-2d18-4271-9761-5062938a22df",
+    "name": "Postman Eval1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56862107",
+    "_collection_link": "https://go.postman.co/collection/56862107-bcfbd980-2d18-4271-9761-5062938a22df?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Listado de seleciones",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/selecciones",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "selecciones"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "selección por Id",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"local\":     { \"seleccionId\": 1, \"goles\": 2 },\r\n    \"visita\":    { \"seleccionId\": 7, \"goles\": 1 }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/selecciones/id/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "selecciones",
+            "id",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "selecciones por continente",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"local\":     { \"seleccionId\": 1, \"goles\": 2 },\r\n    \"visita\":    { \"seleccionId\": 7, \"goles\": 1 }\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/selecciones/continente/Sudamérica",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "selecciones",
+            "continente",
+            "Sudamérica"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "selecciones que ganaron al menos 1 copa",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/selecciones/campeon",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "selecciones",
+            "campeon"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listado de copas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/copas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "copas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "copas lista vacia",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/copas/Chile",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "copas",
+            "Chile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "copas lista con datos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/copas/Brasil",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "copas",
+            "Brasil"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "copas lista con selección incorrecta",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/copas/seleccion",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "copas",
+            "seleccion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "post semifinal",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"local\":     { \"seleccionId\": 1, \"goles\": 2 },\r\n    \"visita\":    { \"seleccionId\": 7, \"goles\": 1 }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/worldcup/2026/semifinals/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "worldcup",
+            "2026",
+            "semifinals",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "semifinal por número de la final",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"local\":     { \"seleccionId\": 1, \"goles\": 2 },\r\n    \"visita\":    { \"seleccionId\": 7, \"goles\": 1 }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/worldcup/2026/semifinals/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "worldcup",
+            "2026",
+            "semifinals",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listado de semifinales",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"local\":     { \"seleccionId\": 1, \"goles\": 2 },\r\n    \"visita\":    { \"seleccionId\": 7, \"goles\": 1 }\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/worldcup/2026/semifinals",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "worldcup",
+            "2026",
+            "semifinals"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "post final y ganador del mundial",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"local\":     { \"seleccionId\": 13, \"goles\": 1 },\r\n    \"visita\":    { \"seleccionId\": 5, \"goles\": 0 }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/worldcup/2026/final",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "worldcup",
+            "2026",
+            "final"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "finalistas del mundial",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"local\":     { \"seleccionId\": 13, \"goles\": 1 },\r\n    \"visita\":    { \"seleccionId\": 5, \"goles\": 0 }\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/worldcup/2026/final",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "worldcup",
+            "2026",
+            "final"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tabla de posiciones FIFA Grupo A",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"local\":     { \"seleccionId\": 1, \"goles\": 2 },\r\n    \"visita\":    { \"seleccionId\": 7, \"goles\": 1 }\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/grupos/A/tabla",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "grupos",
+            "A",
+            "tabla"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
