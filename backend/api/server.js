@@ -18,6 +18,9 @@ app.get('/api/selecciones', (req, res) => {
 })
 
 //Busca seleccion por el id
+//en esta ruta respetando las reglas de rest, no es necesario que construyas una ruta con ../selecciones/id/:id, ya que id es una propiedad por lo tanto pudo tener esta estrcutra
+// /api/selecciones/:id     => y lo consumirias asi GET => /api/selecciones/1
+//y como hemos visto en clases son solo compromisos entre enunciados, por lo tanto tu implementación igual es valida y esta correcta. Solo te lo dejo como observación
 app.get('/api/selecciones/id/:id', (req, res) =>{
     const id = Number(req.params.id)
     const seleccion = selecciones.find(s => s.id === id)
@@ -136,6 +139,43 @@ app.get('/api/grupos/:nombre/tabla',(req, res) =>{
 app.get('/api/estadisticas', (req, res) => {
 
 })
+// Resumir con reduce. El acumulador que cuenta por continente es un OBJETO:
+// la clave es el nombre del continente, el valor cuántas selecciones tiene.
+app.get('/api/estadisticas', (req, res) => {
+  const totalSelecciones = selecciones.length //cuenta la cantidad de selecciones en el arreglo
+  const totalCopas = selecciones.reduce((acc, s) => acc + s.copas.length, 0)//reduce se encarga de ir acumulando cada itneracion, va a una seleccion 
+                                                                            //y cuenta las copas que tenga (lenght) y la suma al acumulador
+
+  const porContinente = selecciones.reduce((acc, s) => {
+    const cont = continentes.find((c) => c.id === s.continenteId) // ← anidada adentro  s = e sla seleccion que se esta iterando en el reduce linea anterio. c = es la la seleccion que se itera en find
+    
+    const nombre = cont ? cont.nombre : 'Desconocido'//si la variable cont (continete) es distinta de null entonce le asigna el valor de su propiedad nombre, de lo contrario "desconocido"
+      
+    acc[nombre] = (acc[nombre] || 0) + 1 //aca sumamos 1 al nombre del continete
+    return acc // ← SIEMPRE devolver el acumulador
+  }, {}) 
+    //este metodo por medio de reduce va acumulando (sumando 1) por cada iteracion  acc tiene el nombre del continete
+      //y agrega +1 por cada vez que lo encuentra.
+
+  const rankingPromedio =
+    selecciones.reduce((acc, s) => acc + s.fifaRanking, 0) / totalSelecciones
+
+  res.json({
+    totalSelecciones,
+    totalCopas,
+    porContinente,
+    rankingPromedio: Number(rankingPromedio.toFixed(1)),
+  })
+})
+
+//quien consuma este endpoint recibirá algo similar a este objeto
+//{
+//  "totalSelecciones": 16,
+//  "totalCopas": 18,
+//  "porContinente": { "Sudamérica": 4, "África": 3, "Asia": 3, "Europa": 4, "Norteamérica": 2 },
+//  "rankingPromedio": 19.8
+//}
+
 
 //Agrega los semifinalistas
 app.post('/api/worldcup/2026/semifinals/:n',(req, res) =>{
